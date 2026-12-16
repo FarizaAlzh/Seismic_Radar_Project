@@ -2,12 +2,12 @@
 //  Enums.swift
 //  Seismic Radar
 //
-//  Created by Фариза on 15.12.2026.
+//  Created by Фариза on 16.12.2026.
 //
 
 import UIKit
 
-// Mark - SoftOrder
+// MARK: - SortOrder
 
 enum SortOrder: Int {
     case magnitude
@@ -23,7 +23,7 @@ enum SortOrder: Int {
     }
 }
 
-// Mark - Period
+// MARK: - Period
 
 enum Period: Int {
     case hour
@@ -45,7 +45,7 @@ enum Period: Int {
     }
 }
 
-// Mark - LoadState
+// MARK: - LoadState
 
 enum LoadState {
     case loading
@@ -54,9 +54,9 @@ enum LoadState {
     case error(String)
 }
 
-// Mark - MagnitudeLevel
+// MARK: - MagnitudeLevel
 
-enum MagnitudeLevel: Int {
+enum MagnitudeLevel {
     case weak
     case moderate
     case strong
