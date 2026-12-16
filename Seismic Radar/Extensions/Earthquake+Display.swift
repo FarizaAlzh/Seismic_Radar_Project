@@ -6,3 +6,56 @@
 //
 
 import Foundation
+
+extension Earthquake {
+    
+    // MARK: basic values
+    
+    var magnitude: Double {
+        properties.magnitude ?? 0
+    }
+    
+    var placeName: String {
+        properties.place ?? "Unknown place"
+    }
+    
+    var date: Date {
+        Date(timeIntervalSince1970: Double(properties.time) / 1000)
+    }
+    
+    var hasTsunami: Bool {
+        properties.tsunami == 1
+    }
+    
+    var isReviewed: Bool {
+        properties.status == "reviewed"
+    }
+    
+    // MARK: - coordinates
+    
+    var longitude: Double {
+        coordinate(at: 0)
+    }
+
+    var latitude: Double {
+        coordinate(at: 1)
+    }
+
+    var depth: Double {
+        coordinate(at: 2)
+    }
+    
+    private func coordinate(at index: Int) -> Double {
+        guard index < geometry.coordinates.count else { return 0 }
+        return geometry.coordinates[index]
+    }
+
+    // MARK: - formatted text
+
+    var timeAgo: String {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .short
+        return formatter.localizedString(for: date, relativeTo: Date())
+    }
+}
+
