@@ -9,7 +9,7 @@ import Foundation
 
 extension Earthquake {
     
-    // MARK: basic values
+    // MARK: - basic values
     
     var magnitude: Double {
         properties.magnitude ?? 0
