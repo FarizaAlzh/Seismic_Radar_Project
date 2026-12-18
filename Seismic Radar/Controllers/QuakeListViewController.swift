@@ -113,11 +113,20 @@ final class QuakeListViewController: UIViewController {
     @objc private func refreshPulled() {
         loadData()
     }
+
+    // MARK: - Navigation
+
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        guard segue.identifier == "showDetail",
+              let detailVC = segue.destination as? QuakeDetailViewController,
+              let indexPath = tableView.indexPathForSelectedRow else { return }
+        detailVC.earthquake = earthquakes[indexPath.row]
+    }
 }
 
-// MARK: - UITableViewDataSource
+    // MARK: - UITableViewDataSource
 
-extension QuakeListViewController: UITableViewDataSource {
+    extension QuakeListViewController: UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         earthquakes.count

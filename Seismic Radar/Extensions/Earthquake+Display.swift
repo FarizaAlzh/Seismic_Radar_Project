@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import CoreLocation
 
 extension Earthquake {
     
@@ -64,6 +65,27 @@ extension Earthquake {
 
     var depthText: String {
         "\(Int(depth)) km"
+    }
+    
+    var dateText: String {
+        date.formatted(date: .abbreviated, time: .shortened)
+    }
+
+    var pageURL: URL? {
+        URL(string: properties.url)
+    }
+    
+    // MARK: - Distance to Almaty
+
+    private static let almaty = CLLocation(latitude: 43.238, longitude: 76.889)
+
+    var distanceToAlmatyKm: Int {
+        let location = CLLocation(latitude: latitude, longitude: longitude)
+        return Int(location.distance(from: Self.almaty) / 1000)
+    }
+
+    var distanceToAlmatyText: String {
+        "≈ \(distanceToAlmatyKm) km"
     }
 }
 
