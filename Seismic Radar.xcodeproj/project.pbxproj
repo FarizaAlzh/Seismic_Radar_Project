@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D451EF5130D593C300C10913 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = D451EF5030D593C300C10913 /* Lottie */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		D400658B30CFF1C400E2FA1B /* Seismic Radar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Seismic Radar.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D451EF5130D593C300C10913 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +83,7 @@
 			);
 			name = "Seismic Radar";
 			packageProductDependencies = (
+				D451EF5030D593C300C10913 /* Lottie */,
 			);
 			productName = "Seismic Radar";
 			productReference = D400658B30CFF1C400E2FA1B /* Seismic Radar.app */;
@@ -107,6 +113,9 @@
 			);
 			mainGroup = D400658230CFF1C400E2FA1B;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D451EF4F30D593C300C10913 /* XCRemoteSwiftPackageReference "lottie-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D400658C30CFF1C400E2FA1B /* Products */;
 			projectDirPath = "";
@@ -341,6 +350,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D451EF4F30D593C300C10913 /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.6.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D451EF5030D593C300C10913 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D451EF4F30D593C300C10913 /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D400658330CFF1C400E2FA1B /* Project object */;
 }

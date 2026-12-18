@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Lottie
 
 final class QuakeListViewController: UIViewController {
 
@@ -19,7 +20,7 @@ final class QuakeListViewController: UIViewController {
     @IBOutlet private weak var errorView: UIStackView!
     @IBOutlet private weak var errorMessageLabel: UILabel!
 
-    @IBOutlet private weak var animationContainerView: UIView!
+    @IBOutlet private weak var animationContainerView: LottieAnimationView!
     @IBOutlet private weak var emptyView: UIStackView!
 
     // MARK: - Properties
@@ -31,6 +32,7 @@ final class QuakeListViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTableView()
+        setupEmptyAnimation()
         sortSegmentedControl.selectedSegmentIndex = filter.sortOrder.rawValue
         loadData()
     }
@@ -49,6 +51,12 @@ final class QuakeListViewController: UIViewController {
         tableView.rowHeight = UITableView.automaticDimension
         refreshControl.addTarget(self, action: #selector(refreshPulled), for: .valueChanged)
         tableView.refreshControl = refreshControl
+    }
+    
+    private func setupEmptyAnimation() {
+        animationContainerView.animation = LottieAnimation.named("empty")
+        animationContainerView.loopMode = .loop
+        animationContainerView.contentMode = .scaleAspectFit
     }
 
     // MARK: - Data
@@ -80,6 +88,7 @@ final class QuakeListViewController: UIViewController {
         errorView.isHidden = true
         emptyView.isHidden = true
         activityIndicator.stopAnimating()
+        animationContainerView.stop()
         summaryLabel.text = nil
 
         switch state {
@@ -90,6 +99,7 @@ final class QuakeListViewController: UIViewController {
             summaryLabel.text = QuakeStats(quakes: earthquakes).text
         case .empty:
             emptyView.isHidden = false
+            animationContainerView.play()
         case .error(let message):
             errorView.isHidden = false
             errorMessageLabel.text = message
