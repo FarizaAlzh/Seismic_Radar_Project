@@ -12,6 +12,7 @@ final class QuakeListViewController: UIViewController {
 
     @IBOutlet private weak var sortSegmentedControl: UISegmentedControl!
     @IBOutlet private weak var summaryLabel: UILabel!
+    @IBOutlet private weak var filterSummaryLabel: UILabel!
     @IBOutlet private weak var tableView: UITableView!
 
     @IBOutlet private weak var loadingView: UIStackView!
@@ -62,6 +63,7 @@ final class QuakeListViewController: UIViewController {
     // MARK: - Data
 
     private func loadData() {
+        filterSummaryLabel.text = "Past \(filter.period) · M \(filter.minMagnitude.oneDecimal)+"
         if !refreshControl.isRefreshing {
             render(.loading)
         }
