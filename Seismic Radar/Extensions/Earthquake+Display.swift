@@ -60,7 +60,7 @@ extension Earthquake {
     }
     
     var magnitudeText: String {
-        String(format: "%.1f", magnitude)
+        magnitude.oneDecimal
     }
 
     var depthText: String {

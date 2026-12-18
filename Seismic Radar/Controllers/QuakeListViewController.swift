@@ -87,7 +87,7 @@ final class QuakeListViewController: UIViewController {
             loadingView.isHidden = false
             activityIndicator.startAnimating()
         case .loaded:
-            summaryLabel.text = "\(earthquakes.count) events"
+            summaryLabel.text = QuakeStats(quakes: earthquakes).text
         case .empty:
             emptyView.isHidden = false
         case .error(let message):

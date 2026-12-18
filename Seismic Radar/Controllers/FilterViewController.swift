@@ -47,7 +47,7 @@ import UIKit
     }
 
     private func updateMagnitudeLabel() {
-        magnitudeValueLabel.text = "Min. magnitude: " + String(format: "%.1f", filter.minMagnitude)
+        magnitudeValueLabel.text = "Min. magnitude: " + filter.minMagnitude.oneDecimal
     }
 
     // MARK: - Actions
