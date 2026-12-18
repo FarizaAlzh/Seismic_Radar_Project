@@ -3,7 +3,9 @@
 An iOS app that shows recent earthquakes from the official USGS feed and tells you how far each one is from Almaty.
 
 Individual project - [@FarizaAlzh](https://github.com/FarizaAlzh)
+
 **Course:** iOS Development, final project
+
 **Stack:** Swift, UIKit, Storyboard, Auto Layout, URLSession, Codable, MapKit, Swift Package Manager
 
 ---
