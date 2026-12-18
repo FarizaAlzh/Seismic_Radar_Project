@@ -57,5 +57,13 @@ extension Earthquake {
         formatter.unitsStyle = .short
         return formatter.localizedString(for: date, relativeTo: Date())
     }
+    
+    var magnitudeText: String {
+        String(format: "%.1f", magnitude)
+    }
+
+    var depthText: String {
+        "\(Int(depth)) km"
+    }
 }
 
