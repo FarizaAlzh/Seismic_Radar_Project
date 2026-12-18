@@ -202,7 +202,11 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Earthquakes" id="drI-PV-XkH">
-                        <barButtonItem key="rightBarButtonItem" title="Filter" id="d5A-hZ-X37"/>
+                        <barButtonItem key="rightBarButtonItem" title="Filter" id="d5A-hZ-X37">
+                            <connections>
+                                <segue destination="yNc-cW-FOl" kind="presentation" identifier="showFilter" modalPresentationStyle="automatic" id="Pnv-LW-U44"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
                     <connections>
                         <outlet property="activityIndicator" destination="4jn-RV-y6R" id="tR9-el-ZcY"/>
@@ -393,7 +397,110 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tBn-Ed-tiz" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2036" y="131"/>
+            <point key="canvasLocation" x="2036" y="457"/>
+        </scene>
+        <!--Filter View Controller-->
+        <scene sceneID="kbG-oh-m1v">
+            <objects>
+                <viewController id="yNc-cW-FOl" customClass="FilterViewController" customModule="Seismic_Radar" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="uCg-Pj-rc8">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="793"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="fAO-WG-GR9" userLabel="Filter Stack">
+                                <rect key="frame" x="20" y="83" width="353" height="332.66666666666669"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Filter" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sBv-7u-9wM" userLabel="Filter">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="23"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="19"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Period" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="71R-BQ-fXU" userLabel="Period">
+                                        <rect key="frame" x="0.0" y="39" width="353" height="15.666666666666664"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="sTy-v9-3Aj">
+                                        <rect key="frame" x="0.0" y="70.666666666666657" width="353" height="32"/>
+                                        <segments>
+                                            <segment title="Hour"/>
+                                            <segment title="Day"/>
+                                            <segment title="Week"/>
+                                            <segment title="Month"/>
+                                        </segments>
+                                        <connections>
+                                            <action selector="periodChanged:" destination="yNc-cW-FOl" eventType="valueChanged" id="OSN-NO-mhF"/>
+                                        </connections>
+                                    </segmentedControl>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Min. magnitude: 4.5" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GFg-Lg-wNK">
+                                        <rect key="frame" x="0.0" y="117.66666666666666" width="353" height="20.333333333333343"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="4.5" minValue="2" maxValue="7" translatesAutoresizingMaskIntoConstraints="NO" id="Aph-0k-jjh">
+                                        <rect key="frame" x="0.0" y="154" width="353" height="34"/>
+                                        <connections>
+                                            <action selector="magnitudeChanged:" destination="yNc-cW-FOl" eventType="valueChanged" id="sxb-2V-8oY"/>
+                                        </connections>
+                                    </slider>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="s17-Jd-Nhc">
+                                        <rect key="frame" x="0.0" y="204" width="353" height="28"/>
+                                        <subviews>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hs2-7z-efB">
+                                                <rect key="frame" x="0.0" y="0.0" width="63" height="28"/>
+                                                <connections>
+                                                    <action selector="reviewedChanged:" destination="yNc-cW-FOl" eventType="valueChanged" id="KWL-PE-bOt"/>
+                                                </connections>
+                                            </switch>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Reviewed only" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z1p-WB-0Ry">
+                                                <rect key="frame" x="73" y="4" width="280" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aeu-V2-teF" userLabel="Apply">
+                                        <rect key="frame" x="0.0" y="248.00000000000003" width="353" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Apply"/>
+                                        <connections>
+                                            <action selector="applyTapped:" destination="yNc-cW-FOl" eventType="touchUpInside" id="1EZ-Ce-pVv"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="n1F-Az-bN1" userLabel="Cancel">
+                                        <rect key="frame" x="0.0" y="298.33333333333331" width="353" height="34.333333333333314"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="gray" title="Cancel"/>
+                                        <connections>
+                                            <action selector="cancelTapped:" destination="yNc-cW-FOl" eventType="touchUpInside" id="v2V-ju-8BA"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="trW-U9-OHe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="fAO-WG-GR9" firstAttribute="leading" secondItem="trW-U9-OHe" secondAttribute="leading" constant="20" id="Kie-Ue-psl"/>
+                            <constraint firstItem="fAO-WG-GR9" firstAttribute="top" secondItem="trW-U9-OHe" secondAttribute="top" constant="24" id="dA4-4x-HvK"/>
+                            <constraint firstItem="trW-U9-OHe" firstAttribute="trailing" secondItem="fAO-WG-GR9" secondAttribute="trailing" constant="20" id="zWV-ZB-55h"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="magnitudeSlider" destination="Aph-0k-jjh" id="0Di-J4-gUw"/>
+                        <outlet property="magnitudeValueLabel" destination="GFg-Lg-wNK" id="J0c-I5-wta"/>
+                        <outlet property="periodSegmentedControl" destination="sTy-v9-3Aj" id="Hwo-Vh-e3Y"/>
+                        <outlet property="reviewedSwitch" destination="hs2-7z-efB" id="4yA-SM-rBe"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Yso-bd-ihx" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2036" y="-201"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="R77-HL-70Q">

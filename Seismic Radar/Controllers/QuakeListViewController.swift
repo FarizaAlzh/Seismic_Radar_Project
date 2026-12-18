@@ -117,10 +117,20 @@ final class QuakeListViewController: UIViewController {
     // MARK: - Navigation
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        guard segue.identifier == "showDetail",
-              let detailVC = segue.destination as? QuakeDetailViewController,
-              let indexPath = tableView.indexPathForSelectedRow else { return }
-        detailVC.earthquake = earthquakes[indexPath.row]
+        switch segue.identifier {
+        case "showDetail":
+            guard let detailVC = segue.destination as? QuakeDetailViewController,
+                  let indexPath = tableView.indexPathForSelectedRow else { return }
+            detailVC.earthquake = earthquakes[indexPath.row]
+
+        case "showFilter":
+            guard let filterVC = segue.destination as? FilterViewController else { return }
+            filterVC.filter = filter
+            filterVC.delegate = self
+
+        default:
+            break
+        }
     }
 }
 
@@ -128,13 +138,23 @@ final class QuakeListViewController: UIViewController {
 
     extension QuakeListViewController: UITableViewDataSource {
 
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        earthquakes.count
+        func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+            earthquakes.count
+        }
+
+        func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "QuakeCell", for: indexPath) as! QuakeCell
+            cell.configure(with: earthquakes[indexPath.row])
+            return cell
+        }
     }
 
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "QuakeCell", for: indexPath) as! QuakeCell
-        cell.configure(with: earthquakes[indexPath.row])
-        return cell
+    // MARK: - FilterViewControllerDelegate
+
+    extension QuakeListViewController: FilterViewControllerDelegate {
+
+        func didApply(filter: QuakeFilter) {
+            self.filter = filter
+            loadData()
+        }
     }
-}
